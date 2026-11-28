@@ -14,6 +14,13 @@ model:
   encoder_lr: 1.0e-4
   readout_lr: 1.0e-3
 
+# Morgan to add to chameleon
+  morgan_features: false    # true concatenates Morgan fingerprints to the encoder embedding
+  morgan:
+    radius: 2
+    n_bits: 1024
+    use_counts: true
+
 readout:
   hidden_dim: 256           # the embedding is 2048 wide; 512x3 would be ~1.3M params
   num_layers: 2

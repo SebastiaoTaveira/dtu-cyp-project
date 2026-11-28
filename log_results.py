@@ -41,6 +41,14 @@ def hparams(cfg):
                        ("precision", "prec")):
         if key in m:
             bits.append(f"{label}={m[key]}")
+    # the flags we added: only worth showing when they are actually on
+    if m.get("unfreeze_at_epoch"):
+        bits.append(f"unfreeze@{m['unfreeze_at_epoch']}")
+    if m.get("weighted_loss"):
+        bits.append("weighted_loss")
+    if m.get("morgan_features"):
+        bits.append("morgan_feats")
+
     for key, label in (("learning_rate", "gbm_lr"), ("num_leaves", "leaves"),
                        ("min_child_samples", "min_child"), ("reg_lambda", "lambda"),
                        ("subsample", "sub"), ("colsample_bytree", "col"),
