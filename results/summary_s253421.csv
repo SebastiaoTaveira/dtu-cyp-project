@@ -170,6 +170,9 @@ timestamp,task,model,val_macro_ST-RAE,val_macro_MCC,test_macro_ST-RAE,test_macro
 2026-12-02_14-11-23,classification,rdkit_mlp,,0.2616,,0.1123,lr=0.001 head=mlp hidden=512 layers=3 drop=0.1 bs=64 wd=0.01 epochs=100,model=rdkit_mlp task=classification seed=3 device=cpu,,s253421
 2026-12-02_14-14-12,classification,morgan_rdkit_mlp,,0.243,,0.158,lr=0.001 head=mlp hidden=512 layers=3 drop=0.1 bs=64 wd=0.01 epochs=100,model=morgan_rdkit_mlp task=classification seed=3 device=cpu,,s253421
 2026-12-02_14-16-23,classification,morgan_rdkit_lgbm,,0.135,,0.1381,gbm_lr=0.03 leaves=31 min_child=20 lambda=1.0 sub=0.8 col=0.3 n_est=5000,model=morgan_rdkit_lgbm task=classification seed=3 device=cpu,,s253421
+2026-12-02_19-38-42,classification,chemeleon,,0.2797,,0.2866,enc_lr=0.0001 freeze=False lr=0.001 head=mlp hidden=256 layers=2 drop=0.1 bs=64 wd=0.0001 epochs=30,model=chemeleon task=classification seed=1 device=cuda,,s253421
+2026-12-02_19-40-32,classification,chemeleon,,0.2668,,0.2512,enc_lr=0.0001 freeze=False lr=0.001 head=mlp hidden=256 layers=2 drop=0.1 bs=64 wd=0.0001 epochs=30,model=chemeleon task=classification seed=2 device=cuda,,s253421
+2026-12-02_19-42-23,classification,chemeleon,,0.2594,,0.2429,enc_lr=0.0001 freeze=False lr=0.001 head=mlp hidden=256 layers=2 drop=0.1 bs=64 wd=0.0001 epochs=30,model=chemeleon task=classification seed=3 device=cuda,,s253421
 2026-11-22_19-53-20,regression,morgan_mlp,0.8414,,0.8574,,lr=0.001 head=mlp hidden=512 layers=3 drop=0.1 bs=64 wd=0.01 epochs=100,model=morgan_mlp task=regression device=cpu,,s253421
 2026-11-22_19-55-56,regression,rdkit_mlp,0.7271,,0.7653,,lr=0.001 head=mlp hidden=512 layers=3 drop=0.1 bs=64 wd=0.01 epochs=100,model=rdkit_mlp task=regression device=cpu,,s253421
 2026-11-22_19-59-26,regression,morgan_rdkit_mlp,0.7372,,0.7637,,lr=0.001 head=mlp hidden=512 layers=3 drop=0.1 bs=64 wd=0.01 epochs=100,model=morgan_rdkit_mlp task=regression device=cpu,,s253421

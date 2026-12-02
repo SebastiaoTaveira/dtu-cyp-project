@@ -8,3 +8,5 @@ outputs/*
 !outputs/.gitkeep
 .DL/
 checkpoints/
+*.out
+*.err
