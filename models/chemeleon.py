@@ -23,7 +23,7 @@ from models.baselines import morgan
 class Graphs(Dataset):
     def __init__(self, frame, featurizer, smiles_col, targets, features=None):
         self.y = frame.reindex(columns=targets).to_numpy(dtype=np.float32)
-        self.features = features        # None, or one row of extra features per molecule
+        self.features = features        
         self.graphs = []
         for smiles in frame[smiles_col]:
             mol = Chem.MolFromSmiles(smiles)
@@ -41,11 +41,9 @@ class Graphs(Dataset):
 
 # Changed to carry the fingerprint from morgan
 def collate(items):
+
     graphs, y, extra = zip(*items)
-    # y is built from the dataframe, so NaNs survive for masked_loss in finetune.py.
-    return {'bmg': BatchMolGraph(list(graphs)),
-            'y': torch.from_numpy(np.stack(y)),
-            'extra': torch.from_numpy(np.stack(extra))}
+    return {'bmg': BatchMolGraph(list(graphs)), 'y': torch.from_numpy(np.stack(y)), 'extra': torch.from_numpy(np.stack(extra))}
 
 
 class ChemeleonModel(nn.Module):
@@ -59,7 +57,6 @@ class ChemeleonModel(nn.Module):
         self.featurizer = featurizers.SimpleMoleculeMolGraphFeaturizer()
         self.frozen = bool(cfg.freeze_encoder)
         self.encoder.requires_grad_(not self.frozen)
-        # the readout also sees the fingerprints when they are switched on
         self.use_morgan = bool(cfg.get('morgan_features', False))
         self.morgan_kwargs = OmegaConf.to_container(cfg.morgan) if self.use_morgan else {}
         extra_dim = len(morgan('C', **self.morgan_kwargs)) if self.use_morgan else 0
