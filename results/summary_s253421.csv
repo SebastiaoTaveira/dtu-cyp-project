@@ -330,3 +330,4 @@ timestamp,task,model,val_macro_ST-RAE,val_macro_MCC,test_macro_ST-RAE,test_macro
 2026-12-02_14-10-23,regression,rdkit_mlp,0.7461,,0.7667,,lr=0.001 head=mlp hidden=512 layers=3 drop=0.1 bs=64 wd=0.01 epochs=100,model=rdkit_mlp task=regression seed=3 device=cpu,,s253421
 2026-12-02_14-12-27,regression,morgan_rdkit_mlp,0.7673,,0.8097,,lr=0.001 head=mlp hidden=512 layers=3 drop=0.1 bs=64 wd=0.01 epochs=100,model=morgan_rdkit_mlp task=regression seed=3 device=cpu,,s253421
 2026-12-02_14-16-04,regression,morgan_rdkit_lgbm,0.7333,,0.7648,,gbm_lr=0.03 leaves=31 min_child=20 lambda=1.0 sub=0.8 col=0.3 n_est=5000,model=morgan_rdkit_lgbm task=regression seed=3 device=cpu,,s253421
+2026-12-02_20-24-07,regression,chemeleon,0.7226,,0.7636,,enc_lr=0.0001 freeze=False lr=0.001 head=mlp hidden=256 layers=2 drop=0.1 bs=64 wd=0.0001 epochs=30,model=chemeleon task=regression seed=3 device=cuda,,s253421
